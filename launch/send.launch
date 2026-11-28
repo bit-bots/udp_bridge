@@ -1,5 +1,5 @@
 <launch>
-    <node pkg="udp_bridge" exec="sender" output="screen">
+    <node pkg="udp_bridge" exec="sender" name="udp_bridge_sender" output="screen">
         <param from="$(find-pkg-share udp_bridge)/config/udp_bridge.yaml"/>
     </node>
 </launch>
