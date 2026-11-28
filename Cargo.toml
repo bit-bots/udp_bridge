@@ -1,0 +1,25 @@
+[package]
+name = "udp_bridge"
+version = "2.0.0"
+edition = "2021"
+
+[lib]
+name = "udp_bridge"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sender"
+path = "src/nodes/sender.rs"
+
+[[bin]]
+name = "receiver"
+path = "src/nodes/receiver.rs"
+
+[dependencies]
+argon2 = "0.5"
+chacha20poly1305 = "0.10"
+futures = "0.3.15"
+gethostname = "0.5"
+r2r = "0.9"
+tokio = { version = "1", features = ["full"] }
+zstd = "0.13"

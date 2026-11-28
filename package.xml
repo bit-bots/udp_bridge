@@ -2,8 +2,8 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>udp_bridge</name>
-  <version>0.0.0</version>
-  <description>Bridge arbitrary ROS messages to a defined external IP-Address while only using UDP.</description>
+  <version>2.0.0</version>
+  <description>Sends ROS topics from a robot to the team monitoring computer as encrypted UDP datagrams, within the league's debug communication limits.</description>
 
   <maintainer email="7sell@informatik.uni-hamburg.de">Finn-Thorben Sell</maintainer>
   <maintainer email="info@bit-bots.de">Hamburg Bit-Bots</maintainer>
@@ -12,19 +12,27 @@
 
   <author email="7sell@informatik.uni-hamburg.de">Finn-Thorben Sell</author>
 
-  <depend>rclpy</depend>
+  <buildtool_depend>ament_cmake</buildtool_depend>
 
-  <depend>bitbots_docs</depend>
-  <depend>bitbots_utils</depend>
-  <depend>python3-cryptography</depend>
+  <build_depend>bitbots_cargo</build_depend>
 
-  <test_depend>python3-pytest</test_depend>
+  <depend>rcl</depend>
+  <depend>rcl_action</depend>
+  <depend>rcl_interfaces</depend>
+  <depend>bitbots_msgs</depend>
+  <depend>diagnostic_msgs</depend>
+  <depend>game_controller_hsl_interfaces</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>std_msgs</depend>
+
+  <exec_depend>bitbots_parameter_blackboard</exec_depend>
 
   <export>
     <bitbots_documentation>
-      <status>unknown</status>
-      <language>python3</language>
+      <language>rust</language>
+      <status>tested_integration</status>
     </bitbots_documentation>
-    <build_type>ament_python</build_type>
+    <build_type>ament_cmake</build_type>
   </export>
 </package>

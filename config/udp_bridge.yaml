@@ -1,10 +1,25 @@
 /**:
   ros__parameters:
+    # Passphrase both sides derive the cipher key from. Datagrams with a different key are
+    # rejected. This file is public, so override it on deployment if the traffic must stay private.
     encryption_key: "robocup2024"
     port: 1234
-    send_frequency: 300
-    sender_queue_max_size: 5
 
+    # Sender only.
+    # Seconds between datagrams. The league rules allow at most one debug datagram per robot per
+    # second, the sender refuses to start with a shorter interval.
+    send_interval: 1.0
+    # Upper bound for a whole datagram in bytes, at most the largest IPv4 UDP payload.
+    max_datagram_size: 65507
+    # Seconds after which the newest message of a latched topic is sent again, so a receiver
+    # started later still gets it.
+    latched_resend_interval: 10.0
+    # zstd level used for each message.
+    compression_level: 3
+    # Monitoring host to send to. If empty, 'monitoring_host_ip' of the parameter blackboard is used.
+    target_host: ""
+
+    # Topics to send. Only the newest message of each topic is sent per datagram.
     topics:
       - /ball_position_relative_filtered
       - /cmd_vel
